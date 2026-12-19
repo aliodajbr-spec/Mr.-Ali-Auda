@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مراجعة اللغة الإنكليزية - الصف الرابع الابتدائي (الوحدة الأولى والثانية)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef3c7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .en {
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+    .en-block {
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+      direction: ltr;
+      text-align: center;
+    }
+    .card-bounce {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .card-bounce:active {
+      transform: scale(0.96);
+    }
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: pop 0.35s ease-out; }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .certificate-frame {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
+      border: 10px double #d97706;
+      box-shadow: 0 20px 40px rgba(180, 83, 9, 0.2), inset 0 0 0 4px #fcd34d;
+    }
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      #certificate-view { display: block !important; margin: 0 !important; padding: 0 !important; }
+      .certificate-frame { box-shadow: none !important; border-width: 8px !important; }
+    }
+    /* Custom scrollbar for smooth feel */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 999px; }
+  </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+  <!-- Header (shown after welcome screen) -->
+  <header id="app-header" class="hidden no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-md border-b-4 border-sky-400">
+    <div class="max-w-4xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="header-back-btn" onclick="goHome()" class="hidden btn-3d bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-3 py-1.5 rounded-xl text-sm flex items-center gap-1 shrink-0">
+          <span>🔙</span> <span class="hidden sm:inline">الرئيسية</span>
+        </button>
+        <div class="truncate">
+          <div class="text-xs text-sky-600 font-bold truncate">مدرسة الرفاعي الثانية الابتدائية</div>
+          <div class="text-sm font-extrabold text-slate-800 truncate flex items-center gap-1">
+            <span>👋</span> <span id="header-student-name">تلميذنا البطل</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="bg-amber-100 border-2 border-amber-400 text-amber-800 font-black px-3 py-1 rounded-full text-sm flex items-center gap-1 shadow-sm">
+          <span>⭐</span> <span id="header-score">0</span>
+        </div>
+        <button onclick="openCertificate()" class="btn-3d bg-gradient-to-l from-amber-400 to-yellow-400 text-amber-950 font-extrabold px-2.5 py-1.5 rounded-xl text-xs sm:text-sm" title="الشهادة">
+          🏆 <span class="hidden sm:inline">الشهادة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-3 pt-4">
+
+    <!-- 1. WELCOME & NAME ENTRY SCREEN -->
+    <section id="welcome-view" class="fade-in min-h-[85vh] flex flex-col items-center justify-center py-6">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-4 border-sky-400 p-6 sm:p-8 text-center relative overflow-hidden">
+        <!-- Decorative top bar -->
+        <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400"></div>
+        
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-sky-100 to-blue-200 border-4 border-sky-400 shadow-inner mb-3 text-4xl">
+          🎓
+        </div>
+        
+        <div class="inline-block bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+          مدرسة الرفاعي الثانية الابتدائية
+        </div>
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-800 leading-snug mb-1">
+          مراجعة اللغة الإنكليزية
+        </h1>
+        <h2 class="text-base sm:text-lg font-bold text-sky-600 mb-3">
+          الصف الرابع الابتدائي (الوحدة الأولى والثانية)
+        </h2>
+        
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-2 mb-6 inline-block">
+          <p class="text-sm font-bold text-amber-800">
+            إشراف: <span class="text-amber-950">الأستاذ علي عودة</span>
+          </p>
+          <p class="en text-xs font-semibold text-amber-700">English with Mr. Ali Auda</p>
+        </div>
+
+        <div class="text-right mb-5">
+          <label for="student-name-input" class="block text-sm font-extrabold text-slate-700 mb-2">
+            ✏️ اكتب اسمك الكامل يا بطل:
+          </label>
+          <input type="text" id="student-name-input" placeholder="مثال: علي حسن محمد"
+            class="w-full px-4 py-3.5 text-lg font-bold text-slate-800 bg-sky-50 border-2 border-sky-300 rounded-2xl focus:outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-200 transition text-center"
+            maxlength="40">
+          <p id="name-error" class="hidden text-rose-600 text-xs font-bold mt-2 text-center">
+            الرجاء كتابة اسمك أولاً لتبدأ المراجعة!
+          </p>
+        </div>
+
+        <button onclick="startApp()" class="btn-3d w-full bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-xl py-4 rounded-2xl flex items-center justify-center gap-2">
+          <span>ابدأ المراجعة</span> <span class="text-2xl">🚀</span>
+        </button>
+
+        <div class="mt-5 flex items-center justify-center gap-3 text-xs text-slate-500 font-semibold">
+          <span>🔊 نطق صوتي</span>
+          <span>•</span>
+          <span>🎮 ألعاب واختبارات</span>
+          <span>•</span>
+          <span>🏆 شهادة تقديرية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD / UNIT MENU -->
+    <section id="dashboard-view" class="hidden fade-in pb-8">
+      <!-- Progress Banner -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-200 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-right">
+          <h2 class="text-lg sm:text-xl font-black text-slate-800">أهلاً بك يا <span id="dash-name" class="text-sky-600">بطل</span>! 🌟</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">اختر أي موضوع لتتعلم وتحل الاختبار وتجمع النجوم</p>
+        </div>
+        <div class="w-full sm:w-56">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span>التقدم الكلي</span>
+            <span id="progress-text">0 / 11 موضوع</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-l from-emerald-400 to-sky-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIT 1 -->
+      <div class="mb-7">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-sky-500 text-white font-black text-sm px-3 py-1 rounded-xl shadow">Unit 1</span>
+          <h3 class="text-xl font-black text-sky-900">الوحدة الأولى</h3>
+        </div>
+        <div id="unit1-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- UNIT 2 -->
+      <div class="mb-7">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-purple-500 text-white font-black text-sm px-3 py-1 rounded-xl shadow">Unit 2</span>
+          <h3 class="text-xl font-black text-purple-900">الوحدة الثانية</h3>
+        </div>
+        <div id="unit2-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Certificate CTA -->
+      <div class="bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 rounded-3xl p-5 shadow-lg border-4 border-amber-500 text-center">
+        <div class="text-3xl mb-1">🏆</div>
+        <h3 class="text-xl font-black text-amber-950 mb-1">شهادة الإتمام الرقمية</h3>
+        <p class="text-sm font-bold text-amber-900 mb-3">بعد إكمال المراجعة يمكنك عرض شهادتك وطباعتها باسمك ودرجتك!</p>
+        <button onclick="openCertificate()" class="btn-3d bg-white hover:bg-amber-50 text-amber-900 font-black px-6 py-3 rounded-2xl text-base inline-flex items-center gap-2">
+          <span>عرض شهادتي التقديرية</span> <span>📜</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. TOPIC VIEW (Dynamic container for flashcards + quiz) -->
+    <section id="topic-view" class="hidden fade-in pb-10">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-sky-200 overflow-hidden">
+        <!-- Topic Header -->
+        <div id="topic-header" class="p-4 sm:p-5 bg-gradient-to-l from-sky-500 to-blue-600 text-white flex items-center justify-between gap-3">
+          <div>
+            <div id="topic-unit-badge" class="text-xs font-bold bg-white/25 inline-block px-2.5 py-0.5 rounded-full mb-1">Unit 1</div>
+            <h2 id="topic-title" class="text-xl sm:text-2xl font-black">عنوان الموضوع</h2>
+          </div>
+          <div id="topic-icon" class="text-4xl bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">📘</div>
+        </div>
+
+        <!-- Tabs: Learn / Quiz -->
+        <div class="flex border-b-2 border-slate-100 bg-slate-50 p-1.5 gap-1.5">
+          <button id="tab-learn" onclick="switchTab('learn')" class="flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 bg-white text-sky-700 shadow">
+            <span>📖</span> <span>تعلم واستمع</span>
+          </button>
+          <button id="tab-quiz" onclick="switchTab('quiz')" class="flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/60">
+            <span>🎯</span> <span>اختبر نفسك</span>
+          </button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="topic-content" class="p-4 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. CERTIFICATE VIEW -->
+    <section id="certificate-view" class="hidden fade-in pb-10">
+      <div class="certificate-frame rounded-3xl p-5 sm:p-10 text-center max-w-2xl mx-auto relative">
+        <div class="text-5xl mb-2">🏆</div>
+        <div class="inline-block bg-amber-100 border border-amber-400 text-amber-900 font-bold text-xs sm:text-sm px-4 py-1 rounded-full mb-3">
+          جمهورية العراق • وزارة التربية
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-amber-900 mb-1">شهادة تقدير وتفوق</h2>
+        <p class="en text-sm sm:text-base font-bold text-amber-700 tracking-wide mb-4">Certificate of Achievement</p>
+
+        <div class="w-32 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mb-5"></div>
+
+        <p class="text-base sm:text-lg font-bold text-slate-700 mb-2">
+          تمنح إدارة <span class="text-sky-800 font-black">مدرسة الرفاعي الثانية الابتدائية</span> هذه الشهادة إلى التلميذ / التلميذة المتميز(ة):
+        </p>
+
+        <div class="my-4 py-3 px-6 bg-white/80 rounded-2xl border-2 border-amber-300 inline-block min-w-[70%] shadow-sm">
+          <div id="cert-name" class="text-2xl sm:text-4xl font-black text-sky-700">اسم التلميذ</div>
+        </div>
+
+        <p class="text-sm sm:text-base font-bold text-slate-700 mb-4 leading-relaxed">
+          لإتمامه مراجعة مادة <span class="text-emerald-700 font-black">اللغة الإنكليزية للصف الرابع الابتدائي</span> (الوحدة الأولى والثانية) بنجاح وتميز.
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto my-5">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-2.5">
+            <div class="text-xs font-bold text-sky-700">النقاط</div>
+            <div id="cert-score" class="text-xl sm:text-2xl font-black text-sky-900">0 / 0</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5">
+            <div class="text-xs font-bold text-emerald-700">النسبة</div>
+            <div id="cert-percent" class="text-xl sm:text-2xl font-black text-emerald-900">0%</div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5">
+            <div class="text-xs font-bold text-amber-700">التقييم</div>
+            <div id="cert-stars" class="text-lg sm:text-xl font-black text-amber-600">⭐⭐⭐</div>
+          </div>
+        </div>
+
+        <!-- Footer signatures -->
+        <div class="mt-6 pt-5 border-t-2 border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-bold text-slate-700">
+          <div>
+            <div class="text-xs text-slate-500">التاريخ</div>
+            <div id="cert-date" class="font-black text-slate-800">--/--/2026</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">إشراف الأستاذ</div>
+            <div class="text-base font-black text-amber-900">علي عودة</div>
+            <div class="en text-xs text-amber-700">Mr. Ali Auda</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate Actions -->
+      <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button onclick="window.print()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black px-6 py-3 rounded-2xl flex items-center gap-2">
+          <span>🖨️</span> <span>طباعة / حفظ الشهادة</span>
+        </button>
+        <button onclick="goHome()" class="btn-3d bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-300 font-black px-6 py-3 rounded-2xl flex items-center gap-2">
+          <span>🏠</span> <span>العودة للمواضيع</span>
+        </button>
+        <button onclick="resetAll()" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 font-black px-6 py-3 rounded-2xl flex items-center gap-2">
+          <span>🔄</span> <span>إعادة المراجعة</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =====================================================
+    // STATE & AUDIO UTILITIES
+    // =====================================================
+    let studentName = '';
+    let topicScores = {}; // { topicId: { score, total } }
+    let currentTopicId = null;
+    let currentTab = 'learn';
+    let quizState = { index: 0, score: 0, answered: false };
+    let audioCtx = null;
+
+    function playTone(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'win') {
+          [523, 659, 784, 1046].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.15, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
+            o.start(now + i * 0.1);
+            o.stop(now + i * 0.1 + 0.3);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function launchConfetti(count = 28) {
+      const colors = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6', '#a78bfa', '#fb7185'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+        el.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    // =====================================================
+    // SVG HELPERS (Flags & Clocks)
+    // =====================================================
+    const FLAGS = {
+      Iraq: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="20" y="0" fill="#CE1126"/><rect width="90" height="20" y="20" fill="#FFFFFF"/><rect width="90" height="20" y="40" fill="#000000"/><text x="45" y="34" font-size="11" font-weight="bold" fill="#007A3D" text-anchor="middle" font-family="Cairo, sans-serif">الله أكبر</text></svg>`,
+      England: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="60" fill="#FFFFFF"/><rect x="39" width="12" height="60" fill="#CE1124"/><rect y="24" width="90" height="12" fill="#CE1124"/></svg>`,
+      China: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="60" fill="#DE2910"/><polygon points="15,8 18,17 10,11 20,11 12,17" fill="#FFDE00"/><circle cx="28" cy="8" r="2.2" fill="#FFDE00"/><circle cx="33" cy="14" r="2.2" fill="#FFDE00"/><circle cx="33" cy="21" r="2.2" fill="#FFDE00"/><circle cx="28" cy="27" r="2.2" fill="#FFDE00"/></svg>`,
+      Brazil: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="60" fill="#009B3A"/><polygon points="45,8 80,30 45,52 10,30" fill="#FEDF00"/><circle cx="45" cy="30" r="12" fill="#002776"/><path d="M34 27 Q45 34 56 26" stroke="#FFFFFF" stroke-width="2.5" fill="none"/></svg>`,
+      Russia: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="20" y="0" fill="#FFFFFF"/><rect width="90" height="20" y="20" fill="#0039A6"/><rect width="90" height="20" y="40" fill="#D52B1E"/></svg>`,
+      USA: `<svg viewBox="0 0 90 60" class="w-full h-full rounded-xl shadow border border-slate-200"><rect width="90" height="60" fill="#FFFFFF"/>${[0,1,2,3,4,5,6].map(i=>`<rect y="${i*8.6}" width="90" height="4.3" fill="#B22234"/>`).join('')}<rect width="38" height="30" fill="#3C3B6E"/>${[6,14,22].map(y=>[6,15,24,33].map(x=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#FFF"/>`).join('')).join('')}</svg>`
+    };
+
+    function renderClockSVG(hour, minute, showMinutes = false, size = 160) {
+      const hAngle = ((hour % 12) + minute / 60) * 30;
+      const mAngle = minute * 6;
+      let nums = '';
+      for (let i = 1; i <= 12; i++) {
+        const a = (i * 30 - 90) * Math.PI / 180;
+        const x = 100 + Math.cos(a) * 68;
+        const y = 100 + Math.sin(a) * 68 + 5;
+        nums += `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b" font-family="Fredoka, sans-serif">${i}</text>`;
+        if (showMinutes) {
+          const mx = 100 + Math.cos(a) * 89;
+          const my = 100 + Math.sin(a) * 89 + 4;
+          nums += `<text x="${mx}" y="${my}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#e11d48" font-family="Fredoka, sans-serif">${i*5}</text>`;
+        }
+      }
+      return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" class="mx-auto drop-shadow-md">
+        <circle cx="100" cy="100" r="95" fill="#fffbeb" stroke="#f59e0b" stroke-width="6"/>
+        <circle cx="100" cy="100" r="78" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+        ${nums}
+        <line x1="100" y1="100" x2="100" y2="56" stroke="#1e293b" stroke-width="6" stroke-linecap="round" transform="rotate(${hAngle} 100 100)"/>
+        <line x1="100" y1="100" x2="100" y2="38" stroke="#0284c7" stroke-width="4" stroke-linecap="round" transform="rotate(${mAngle} 100 100)"/>
+        <circle cx="100" cy="100" r="6" fill="#e11d48"/>
+      </svg>`;
+    }
+
+    // =====================================================
+    // CURRICULUM DATA (Exact Topics Requested by Mr. Ali)
+    // =====================================================
+    const TOPICS = [
+      // UNIT 1
+      {
+        id: 'u1_numbers', unit: 1, icon: '🔢', color: 'sky',
+        title: 'الأرقام والعشرات (10 - 100)',
+        subtitle: 'Numbers & Tens',
+        cards: [
+          { en: '10 — ten', speak: 'ten', ar: 'عشرة' },
+          { en: '20 — twenty', speak: 'twenty', ar: 'عشرون' },
+          { en: '30 — thirty', speak: 'thirty', ar: 'ثلاثون' },
+          { en: '40 — forty', speak: 'forty', ar: 'أربعون' },
+          { en: '50 — fifty', speak: 'fifty', ar: 'خمسون' },
+          { en: '60 — sixty', speak: 'sixty', ar: 'ستون' },
+          { en: '70 — seventy', speak: 'seventy', ar: 'سبعون' },
+          { en: '80 — eighty', speak: 'eighty', ar: 'ثمانون' },
+          { en: '90 — ninety', speak: 'ninety', ar: 'تسعون' },
+          { en: '100 — one hundred', speak: 'one hundred', ar: 'مئة' },
+        ],
+        quiz: [
+          { q: 'ما هو الرقم "fifty"؟', opts: ['15', '50', '500'], ans: 1 },
+          { q: 'كيف نكتب الرقم 80 بالإنكليزية؟', opts: ['eighteen', 'eight', 'eighty'], ans: 2 },
+          { q: 'ما معنى "thirty"؟', opts: ['30', '40', '13'], ans: 0 },
+          { q: 'الرقم 100 بالإنكليزية هو:', opts: ['one hundred', 'ten', 'ninety'], ans: 0 },
+          { q: 'ما هو الرقم "forty"؟', opts: ['20', '40', '60'], ans: 1 },
+        ]
+      },
+      {
+        id: 'u1_comp', unit: 1, icon: '📏', color: 'blue',
+        title: 'المقارنات',
+        subtitle: 'Comparatives',
+        note: 'عند المقارنة بين شيئين نضيف <b>er</b> إلى الصفة ونضع بعدها <b>than</b> (من).',
+        cards: [
+          { en: 'bigger than', speak: 'bigger than', ar: 'أكبر حجماً من', icon: '🐘 > 🐈' },
+          { en: 'taller than', speak: 'taller than', ar: 'أطول (للقامة) من', icon: '🦒 > 👦' },
+          { en: 'older than', speak: 'older than', ar: 'أكبر سناً من', icon: '👴 > 👶' },
+          { en: 'longer than', speak: 'longer than', ar: 'أطول (للمسافة/الشيء) من', icon: '🐍 > 🐛' },
+          { en: 'shorter than', speak: 'shorter than', ar: 'أقصر من', icon: '✏️ < 📏' },
+          { en: 'smaller than', speak: 'smaller than', ar: 'أصغر حجماً من', icon: '🐭 < 🦁' },
+        ],
+        quiz: [
+          { q: 'An elephant is _____ a cat. (أكبر من)', opts: ['bigger than', 'smaller than', 'shorter than'], ans: 0 },
+          { q: 'A giraffe is _____ a boy. (أطول قامة من)', opts: ['older than', 'taller than', 'smaller than'], ans: 1 },
+          { q: 'Grandpa is _____ a baby. (أكبر سناً من)', opts: ['older than', 'longer than', 'shorter than'], ans: 0 },
+          { q: 'A mouse is _____ a lion. (أصغر من)', opts: ['bigger than', 'taller than', 'smaller than'], ans: 2 },
+          { q: 'A river is _____ a pencil. (أطول مسافة من)', opts: ['longer than', 'older than', 'smaller than'], ans: 0 },
+        ]
+      },
+      {
+        id: 'u1_playground', unit: 1, icon: '🛝', color: 'cyan',
+        title: 'ساحة اللعب الخاصة بنا',
+        subtitle: 'Our Playground',
+        cards: [
+          { en: 'swing', speak: 'swing', ar: 'أرجوحة', icon: '🪢' },
+          { en: 'slide', speak: 'slide', ar: 'زحليقة', icon: '🛝' },
+          { en: 'roundabout', speak: 'roundabout', ar: 'دوارة', icon: '🎡' },
+          { en: 'ladder', speak: 'ladder', ar: 'سلّم', icon: '🪜' },
+          { en: 'tunnel', speak: 'tunnel', ar: 'نفق', icon: '🚇' },
+          { en: 'bars', speak: 'bars', ar: 'قضبان التسلق', icon: '🤸' },
+        ],
+        quiz: [
+          { q: 'ما معنى كلمة "slide"؟', opts: ['أرجوحة', 'زحليقة', 'نفق'], ans: 1 },
+          { q: 'ما الكلمة الإنكليزية لـ "دوارة"؟', opts: ['roundabout', 'ladder', 'bars'], ans: 0 },
+          { q: 'ما معنى كلمة "ladder"؟', opts: ['سلّم', 'زحليقة', 'أرجوحة'], ans: 0 },
+          { q: 'ما الكلمة الإنكليزية لـ "أرجوحة"؟', opts: ['tunnel', 'swing', 'slide'], ans: 1 },
+          { q: 'ما معنى كلمة "tunnel"؟', opts: ['قضبان التسلق', 'دوارة', 'نفق'], ans: 2 },
+        ]
+      },
+      {
+        id: 'u1_possessive', unit: 1, icon: '🎒', color: 'indigo',
+        title: "إس التملك (Possessive 's)",
+        subtitle: "Whose is it?",
+        note: "نضع <b>('s)</b> بعد اسم الشخص لندل على أنه يملك هذا الشيء.",
+        cards: [
+          { en: "Lina's book", speak: "Lina's book", ar: 'كتاب لينا', icon: '📕' },
+          { en: "Yousif's ruler", speak: "Yousif's ruler", ar: 'مسطرة يوسف', icon: '📏' },
+          { en: "Nadia's pencil", speak: "Nadia's pencil", ar: 'قلم نادية', icon: '✏️' },
+          { en: "Ali's bag", speak: "Ali's bag", ar: 'حقيبة علي', icon: '🎒' },
+        ],
+        quiz: [
+          { q: 'كيف نقول "كتاب لينا" بالإنكليزية؟', opts: ["Lina book", "Lina's book", "Books Lina"], ans: 1 },
+          { q: 'ما معنى "Yousif\'s ruler"؟', opts: ['حقيبة يوسف', 'قلم يوسف', 'مسطرة يوسف'], ans: 2 },
+          { q: 'اختر الصيغة الصحيحة لـ "قلم نادية":', opts: ["Nadia's pencil", "Nadia pencils", "Pencil Nadia's"], ans: 0 },
+          { q: 'للتعبير عن التملك نضيف بعد الاسم:', opts: ['-ing', "'s", '-ed'], ans: 1 },
+        ]
+      },
+      {
+        id: 'u1_tobe', unit: 1, icon: '🧩', color: 'teal',
+        title: 'ضمائر الفاعل والأفعال المساعدة',
+        subtitle: 'am / is / are',
+        note: 'فقط ارتباط ضمير الفاعل أو الاسم بالفعل المساعد المناسب:',
+        customLearn: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-2">
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 text-center">
+              <div class="en text-3xl font-black text-sky-600 mb-1">am</div>
+              <div class="bg-white rounded-xl py-2 px-3 en font-bold text-xl text-slate-800 border border-sky-200">I</div>
+              <p class="text-xs font-bold text-slate-600 mt-2">تأتي دائماً مع الضمير I فقط</p>
+              <button onclick="speak('I am')" class="mt-2 bg-sky-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔊 استمع</button>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+              <div class="en text-3xl font-black text-emerald-600 mb-1">is</div>
+              <div class="bg-white rounded-xl py-2 px-3 en font-bold text-lg text-slate-800 border border-emerald-200">He / She / It</div>
+              <p class="text-xs font-bold text-slate-700 mt-2">أو اسم مفرد مثل:<br><span class="en">Yousif, Lina, The bag</span></p>
+              <button onclick="speak('He is, She is, It is')" class="mt-2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔊 استمع</button>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center">
+              <div class="en text-3xl font-black text-amber-600 mb-1">are</div>
+              <div class="bg-white rounded-xl py-2 px-3 en font-bold text-lg text-slate-800 border border-amber-200">We / You / They</div>
+              <p class="text-xs font-bold text-slate-700 mt-2">أو اسم جمع مثل:<br><span class="en">Lina and Yousif, The books</span></p>
+              <button onclick="speak('We are, You are, They are')" class="mt-2 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">🔊 استمع</button>
+            </div>
+          </div>
+        `,
+        quiz: [
+          { q: 'I _____ from Iraq.', opts: ['am', 'is', 'are'], ans: 0 },
+          { q: 'Yousif _____ a boy.', opts: ['am', 'is', 'are'], ans: 1 },
+          { q: 'They _____ friends.', opts: ['am', 'is', 'are'], ans: 2 },
+          { q: 'Lina and Yousif _____ in the playground.', opts: ['am', 'is', 'are'], ans: 2 },
+          { q: 'The bag _____ big.', opts: ['am', 'is', 'are'], ans: 1 },
+          { q: 'We _____ pupils.', opts: ['am', 'is', 'are'], ans: 2 },
+        ]
+      },
+
+      // UNIT 2
+      {
+        id: 'u2_flags', unit: 2, icon: '🚩', color: 'purple',
+        title: 'أعلام الدول (6 دول)',
+        subtitle: 'Flags of Countries',
+        customLearn: () => `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${[
+              { en: 'Iraq', ar: 'العراق' },
+              { en: 'England', ar: 'إنكلترا' },
+              { en: 'China', ar: 'الصين' },
+              { en: 'Brazil', ar: 'البرازيل' },
+              { en: 'Russia', ar: 'روسيا' },
+              { en: 'USA', ar: 'أمريكا' },
+            ].map(c => `
+              <button onclick="speak('${c.en}')" class="card-bounce bg-slate-50 hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-300 rounded-2xl p-3 text-center">
+                <div class="h-16 sm:h-20 mb-2">${FLAGS[c.en]}</div>
+                <div class="en text-lg font-black text-slate-800">${c.en}</div>
+                <div class="text-sm font-bold text-purple-700">${c.ar}</div>
+                <div class="text-xs text-slate-400 mt-1">🔊 اضغط للنطق</div>
+              </button>
+            `).join('')}
+          </div>
+        `,
+        quiz: [
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.Iraq, opts: ['Iraq', 'China', 'Russia'], ans: 0 },
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.England, opts: ['USA', 'England', 'Brazil'], ans: 1 },
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.China, opts: ['Iraq', 'Brazil', 'China'], ans: 2 },
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.Brazil, opts: ['Brazil', 'Russia', 'USA'], ans: 0 },
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.Russia, opts: ['England', 'Russia', 'China'], ans: 1 },
+          { q: 'أي دولة يمثل هذا العلم؟', visual: FLAGS.USA, opts: ['USA', 'Iraq', 'Brazil'], ans: 0 },
+        ]
+      },
+      {
+        id: 'u2_countries', unit: 2, icon: '🌍', color: 'violet',
+        title: 'معلومات عن العراق وإنكلترا',
+        subtitle: 'Capital • Language • Weather',
+        customLearn: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-14 h-10 shrink-0">${FLAGS.Iraq}</div>
+                <div>
+                  <div class="en text-2xl font-black text-emerald-900">Iraq</div>
+                  <div class="text-sm font-bold text-emerald-700">العراق</div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm font-bold text-slate-800">
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>🏛️ العاصمة:</span> <span class="en text-emerald-700">Baghdad</span></li>
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>🗣️ اللغة:</span> <span class="en text-emerald-700">Arabic & Kurdish</span></li>
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>☀️ الطقس:</span> <span class="en text-emerald-700">hot and dry</span></li>
+              </ul>
+              <button onclick="speak('Iraq. The capital is Baghdad. Languages are Arabic and Kurdish. The weather is hot and dry.')" class="mt-3 w-full bg-emerald-500 text-white font-bold py-2 rounded-xl text-sm">🔊 استمع للمعلومات</button>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-14 h-10 shrink-0">${FLAGS.England}</div>
+                <div>
+                  <div class="en text-2xl font-black text-sky-900">England</div>
+                  <div class="text-sm font-bold text-sky-700">إنكلترا</div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm font-bold text-slate-800">
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>🏛️ العاصمة:</span> <span class="en text-sky-700">London</span></li>
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>🗣️ اللغة:</span> <span class="en text-sky-700">English</span></li>
+                <li class="bg-white p-2.5 rounded-xl flex justify-between"><span>🌦️ الطقس:</span> <span class="en text-sky-700">mild and wet</span></li>
+              </ul>
+              <button onclick="speak('England. The capital is London. The language is English. The weather is mild and wet.')" class="mt-3 w-full bg-sky-500 text-white font-bold py-2 rounded-xl text-sm">🔊 استمع للمعلومات</button>
+            </div>
+          </div>
+        `,
+        quiz: [
+          { q: 'ما هي عاصمة العراق (Capital of Iraq)؟', opts: ['London', 'Baghdad', 'China'], ans: 1 },
+          { q: 'ما هي اللغة في العراق؟', opts: ['English', 'Arabic and Kurdish', 'Chinese'], ans: 1 },
+          { q: 'كيف يكون طقس العراق؟', opts: ['hot and dry', 'mild and wet', 'cold and snowy'], ans: 0 },
+          { q: 'ما هي عاصمة إنكلترا (Capital of England)؟', opts: ['Baghdad', 'London', 'USA'], ans: 1 },
+          { q: 'كيف يكون طقس لندن (إنكلترا)؟', opts: ['hot and dry', 'mild and wet', 'very hot'], ans: 1 },
+        ]
+      },
+      {
+        id: 'u2_time', unit: 2, icon: '🕒', color: 'amber',
+        title: 'الوقت (Telling Time)',
+        subtitle: "What's the time?",
+        customLearn: () => `
+          <div class="space-y-4">
+            <div class="text-center bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+              <div class="en text-xl font-black text-amber-800">What's the time?</div>
+              <div class="text-sm font-bold text-amber-700">كم الساعة؟</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div onclick="speak('It is 3 o clock')" class="card-bounce cursor-pointer bg-white border-2 border-slate-200 rounded-2xl p-4 text-center">
+                ${renderClockSVG(3, 0, false, 140)}
+                <div class="en text-xl font-black text-sky-700 mt-2">It's 3 o'clock.</div>
+                <div class="text-sm font-bold text-slate-600">الساعة الثالثة تماماً</div>
+              </div>
+              <div onclick="speak('It is 3 30')" class="card-bounce cursor-pointer bg-white border-2 border-slate-200 rounded-2xl p-4 text-center">
+                ${renderClockSVG(3, 30, false, 140)}
+                <div class="en text-xl font-black text-sky-700 mt-2">It's 3:30.</div>
+                <div class="text-sm font-bold text-slate-600">الساعة الثالثة والنصف</div>
+              </div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+              <div class="text-sm font-extrabold text-rose-800 mb-2">عدّ الدقائق بالخمسات (Count the minutes):</div>
+              ${renderClockSVG(3, 30, true, 165)}
+              <div class="en text-sm sm:text-base font-black text-rose-700 mt-2">5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60</div>
+            </div>
+          </div>
+        `,
+        quiz: [
+          { q: 'كم الساعة؟ (What\'s the time?)', visual: `<div class="w-36 mx-auto">${renderClockSVG(3, 0, false, 140)}</div>`, opts: ["It's 3 o'clock.", "It's 3:30.", "It's 6 o'clock."], ans: 0 },
+          { q: 'كم الساعة؟ (What\'s the time?)', visual: `<div class="w-36 mx-auto">${renderClockSVG(3, 30, false, 140)}</div>`, opts: ["It's 3 o'clock.", "It's 3:30.", "It's 12:30."], ans: 1 },
+          { q: 'كم الساعة؟ (What\'s the time?)', visual: `<div class="w-36 mx-auto">${renderClockSVG(7, 0, false, 140)}</div>`, opts: ["It's 7:30.", "It's 12 o'clock.", "It's 7 o'clock."], ans: 2 },
+          { q: 'عندما يشير عقرب الدقائق إلى الرقم 6، كم دقيقة؟', opts: ['15', '30', '60'], ans: 1 },
+        ]
+      },
+      {
+        id: 'u2_geo', unit: 2, icon: '🏔️', color: 'emerald',
+        title: 'المعالم الجغرافية والمدن',
+        subtitle: 'Geographical Features',
+        note: 'معلومة عن العراق: يشتهر العراق بنهري <b>دجلة والفرات (Tigris and Euphrates)</b> وبـ <b>نخيل التمر (date palms)</b> 🌴.',
+        cards: [
+          { en: 'long river', speak: 'long river', ar: 'نهر طويل', icon: '🌊' },
+          { en: 'big city', speak: 'big city', ar: 'مدينة كبيرة', icon: '🏙️' },
+          { en: 'high mountain', speak: 'high mountain', ar: 'جبل عالٍ', icon: '🏔️' },
+          { en: 'green field', speak: 'green field', ar: 'حقل أخضر', icon: '🌾' },
+          { en: 'dry desert', speak: 'dry desert', ar: 'صحراء جافة', icon: '🏜️' },
+          { en: 'small village', speak: 'small village', ar: 'قرية صغيرة', icon: '🏡' },
+        ],
+        quiz: [
+          { q: 'ما الصفة المناسبة لكلمة "river" (نهر)؟', opts: ['long', 'dry', 'high'], ans: 0 },
+          { q: 'ما الصفة المناسبة لكلمة "mountain" (جبل)؟', opts: ['green', 'high', 'small'], ans: 1 },
+          { q: 'ما الصفة المناسبة لكلمة "desert" (صحراء)؟', opts: ['dry', 'long', 'green'], ans: 0 },
+          { q: 'ما معنى "green field"؟', opts: ['قرية صغيرة', 'مدينة كبيرة', 'حقل أخضر'], ans: 2 },
+          { q: 'ما معنى "small village"؟', opts: ['قرية صغيرة', 'نهر طويل', 'صحراء جافة'], ans: 0 },
+        ]
+      },
+      {
+        id: 'u2_bignumbers', unit: 2, icon: '💯', color: 'orange',
+        title: 'الأرقام الكبيرة (100 - 1000)',
+        subtitle: 'Hundreds to One Thousand',
+        cards: [
+          { en: '100 — one hundred', speak: 'one hundred', ar: 'مئة' },
+          { en: '200 — two hundred', speak: 'two hundred', ar: 'مئتان' },
+          { en: '300 — three hundred', speak: 'three hundred', ar: 'ثلاثمئة' },
+          { en: '400 — four hundred', speak: 'four hundred', ar: 'أربعمئة' },
+          { en: '500 — five hundred', speak: 'five hundred', ar: 'خمسمئة' },
+          { en: '600 — six hundred', speak: 'six hundred', ar: 'ستمئة' },
+          { en: '700 — seven hundred', speak: 'seven hundred', ar: 'سبعمئة' },
+          { en: '800 — eight hundred', speak: 'eight hundred', ar: 'ثمانمئة' },
+          { en: '900 — nine hundred', speak: 'nine hundred', ar: 'تسعمئة' },
+          { en: '1000 — one thousand', speak: 'one thousand', ar: 'ألف' },
+        ],
+        quiz: [
+          { q: 'ما هو الرقم "five hundred"؟', opts: ['50', '500', '1000'], ans: 1 },
+          { q: 'كيف نكتب الرقم 1000 بالإنكليزية؟', opts: ['one hundred', 'nine hundred', 'one thousand'], ans: 2 },
+          { q: 'ما معنى "three hundred"؟', opts: ['300', '30', '400'], ans: 0 },
+          { q: 'الرقم 800 بالإنكليزية هو:', opts: ['eighty', 'eight hundred', 'eight'], ans: 1 },
+        ]
+      },
+      {
+        id: 'u2_lion', unit: 2, icon: '🦁', color: 'rose',
+        title: 'مفردات الأسد والفأرة',
+        subtitle: 'The Lion and the Mouse',
+        cards: [
+          { en: 'lion', speak: 'lion', ar: 'أسد', icon: '🦁' },
+          { en: 'mouse', speak: 'mouse', ar: 'فأر', icon: '🐭' },
+          { en: 'net', speak: 'net', ar: 'شبكة', icon: '🕸️' },
+          { en: 'big', speak: 'big', ar: 'كبير', icon: '⬆️' },
+          { en: 'small', speak: 'small', ar: 'صغير', icon: '⬇️' },
+          { en: 'scared', speak: 'scared', ar: 'خائف', icon: '😨' },
+          { en: 'happy', speak: 'happy', ar: 'سعيد', icon: '😊' },
+          { en: 'help', speak: 'help', ar: 'يساعد', icon: '🤝' },
+          { en: 'eat', speak: 'eat', ar: 'يأكل', icon: '🍽️' },
+          { en: 'chewing', speak: 'chewing', ar: 'يقرض / يمضغ', icon: '🦷' },
+          { en: 'friends', speak: 'friends', ar: 'أصدقاء', icon: '👫' },
+        ],
+        quiz: [
+          { q: 'ما معنى كلمة "mouse"؟', opts: ['أسد', 'فأر', 'شبكة'], ans: 1 },
+          { q: 'ما معنى كلمة "chewing"؟', opts: ['يقرض / يمضغ', 'يأكل', 'يساعد'], ans: 0 },
+          { q: 'ما الكلمة الإنكليزية لـ "خائف"؟', opts: ['happy', 'big', 'scared'], ans: 2 },
+          { q: 'ما معنى كلمة "net"؟', opts: ['صغير', 'شبكة', 'أصدقاء'], ans: 1 },
+          { q: 'ما الكلمة الإنكليزية لـ "يساعد"؟', opts: ['help', 'eat', 'lion'], ans: 0 },
+        ]
+      }
+    ];
+
+    // =====================================================
+    // NAVIGATION & RENDERING
+    // =====================================================
+    function startApp() {
+      const input = document.getElementById('student-name-input');
+      const err = document.getElementById('name-error');
+      const val = input.value.trim();
+      if (!val) {
+        err.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      err.classList.add('hidden');
+      studentName = val;
+      document.getElementById('header-student-name').textContent = studentName;
+      document.getElementById('dash-name').textContent = studentName;
+      document.getElementById('welcome-view').classList.add('hidden');
+      document.getElementById('app-header').classList.remove('hidden');
+      goHome();
+    }
+
+    document.getElementById('student-name-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startApp();
+    });
+
+    function showSection(id) {
+      ['welcome-view', 'dashboard-view', 'topic-view', 'certificate-view'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('header-back-btn').classList.toggle('hidden', id === 'dashboard-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      renderDashboard();
+      showSection('dashboard-view');
+    }
+
+    function updateGlobalScore() {
+      let totalPts = 0;
+      let completedCount = 0;
+      Object.values(topicScores).forEach(s => {
+        totalPts += s.score;
+        completedCount++;
+      });
+      document.getElementById('header-score').textContent = totalPts;
+      document.getElementById('progress-text').textContent = `${completedCount} / ${TOPICS.length} موضوع`;
+      document.getElementById('progress-bar').style.width = `${Math.round((completedCount / TOPICS.length) * 100)}%`;
+    }
+
+    function renderDashboard() {
+      updateGlobalScore();
+      const u1 = document.getElementById('unit1-grid');
+      const u2 = document.getElementById('unit2-grid');
+      u1.innerHTML = '';
+      u2.innerHTML = '';
+
+      TOPICS.forEach((t, idx) => {
+        const res = topicScores[t.id];
+        const badge = res
+          ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-2 py-0.5 rounded-full">✅ ${res.score}/${res.total}</span>`
+          : `<span class="bg-slate-100 text-slate-500 text-xs font-bold px-2 py-0.5 rounded-full">ابدأ</span>`;
+
+        const borderClass = t.unit === 1 ? 'border-sky-200 hover:border-sky-400' : 'border-purple-200 hover:border-purple-400';
+        const cardHtml = `
+          <button onclick="openTopic('${t.id}')" class="card-bounce text-right bg-white rounded-2xl p-4 shadow-sm border-2 ${borderClass} flex items-center gap-3 w-full">
+            <div class="w-13 h-13 text-3xl bg-slate-50 rounded-2xl p-2.5 shrink-0">${t.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1 mb-0.5">
+                <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                ${badge}
+              </div>
+              <div class="font-black text-slate-800 text-sm sm:text-base truncate">${t.title}</div>
+              <div class="en text-xs font-semibold text-slate-500">${t.subtitle}</div>
+            </div>
+          </button>
+        `;
+        if (t.unit === 1) u1.innerHTML += cardHtml;
+        else u2.innerHTML += cardHtml;
+      });
+    }
+
+    function openTopic(id) {
+      currentTopicId = id;
+      const t = TOPICS.find(x => x.id === id);
+      document.getElementById('topic-unit-badge').textContent = t.unit === 1 ? 'الوحدة الأولى • Unit 1' : 'الوحدة الثانية • Unit 2';
+      document.getElementById('topic-title').textContent = t.title;
+      document.getElementById('topic-icon').textContent = t.icon;
+      const header = document.getElementById('topic-header');
+      header.className = t.unit === 1
+        ? 'p-4 sm:p-5 bg-gradient-to-l from-sky-500 to-blue-600 text-white flex items-center justify-between gap-3'
+        : 'p-4 sm:p-5 bg-gradient-to-l from-purple-500 to-indigo-600 text-white flex items-center justify-between gap-3';
+      switchTab('learn');
+      showSection('topic-view');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const bLearn = document.getElementById('tab-learn');
+      const bQuiz = document.getElementById('tab-quiz');
+      if (tab === 'learn') {
+        bLearn.className = 'flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 bg-white text-sky-700 shadow';
+        bQuiz.className = 'flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/60';
+        renderLearnView();
+      } else {
+        bQuiz.className = 'flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 bg-white text-emerald-700 shadow';
+        bLearn.className = 'flex-1 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/60';
+        quizState = { index: 0, score: 0, answered: false };
+        renderQuizView();
+      }
+    }
+
+    function renderLearnView() {
+      const t = TOPICS.find(x => x.id === currentTopicId);
+      const area = document.getElementById('topic-content');
+      let html = '';
+
+      if (t.note) {
+        html += `<div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 text-sm font-bold text-amber-900 mb-4 leading-relaxed">💡 ${t.note}</div>`;
+      }
+
+      if (t.customLearn) {
+        html += t.customLearn();
+      } else if (t.cards) {
+        html += `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">`;
+        t.cards.forEach(c => {
+          const safeSpeak = c.speak.replace(/'/g, "\\'");
+          html += `
+            <button onclick="speak('${safeSpeak}')" class="card-bounce bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl p-3.5 text-center">
+              ${c.icon ? `<div class="text-3xl mb-1.5">${c.icon}</div>` : ''}
+              <div class="en text-base sm:text-lg font-black text-sky-800 leading-tight">${c.en}</div>
+              <div class="text-sm font-bold text-slate-600 mt-1">${c.ar}</div>
+              <div class="text-[11px] text-sky-500 font-bold mt-1.5">🔊 استمع</div>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      html += `
+        <div class="mt-6 text-center">
+          <button onclick="switchTab('quiz')" class="btn-3d bg-gradient-to-l from-emerald-500 to-teal-500 text-white font-black px-8 py-3.5 rounded-2xl text-base sm:text-lg inline-flex items-center gap-2">
+            <span>جاهز؟ ابدأ الاختبار</span> <span>🎯</span>
+          </button>
+        </div>
+      `;
+      area.innerHTML = html;
+    }
+
+    function renderQuizView() {
+      const t = TOPICS.find(x => x.id === currentTopicId);
+      const area = document.getElementById('topic-content');
+
+      if (quizState.index >= t.quiz.length) {
+        topicScores[t.id] = { score: quizState.score, total: t.quiz.length };
+        updateGlobalScore();
+        playTone('win');
+        launchConfetti(35);
+        const pct = Math.round((quizState.score / t.quiz.length) * 100);
+        area.innerHTML = `
+          <div class="pop-in text-center py-6">
+            <div class="text-6xl mb-3">${pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '💪'}</div>
+            <h3 class="text-2xl font-black text-slate-800 mb-1">أحسنت يا ${studentName}!</h3>
+            <p class="text-slate-600 font-bold mb-4">أنهيت اختبار: ${t.title}</p>
+            <div class="inline-block bg-amber-100 border-2 border-amber-400 rounded-2xl px-8 py-4 mb-6">
+              <div class="text-xs font-bold text-amber-800">نتيجتك</div>
+              <div class="en text-4xl font-black text-amber-900">${quizState.score} / ${t.quiz.length}</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchTab('quiz')" class="btn-3d bg-sky-500 text-white font-black px-6 py-3 rounded-2xl">🔄 إعادة الاختبار</button>
+              <button onclick="goHome()" class="btn-3d bg-emerald-500 text-white font-black px-6 py-3 rounded-2xl">🏠 العودة للمواضيع</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = t.quiz[quizState.index];
+      area.innerHTML = `
+        <div class="fade-in max-w-lg mx-auto">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span>السؤال ${quizState.index + 1} من ${t.quiz.length}</span>
+            <span class="text-amber-600 font-black">⭐ ${quizState.score}</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2.5 mb-5 overflow-hidden">
+            <div class="bg-sky-500 h-2.5 rounded-full transition-all" style="width:${(quizState.index / t.quiz.length) * 100}%"></div>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 text-center mb-4">
+            ${q.visual ? `<div class="mb-3 flex justify-center">${q.visual}</div>` : ''}
+            <div class="text-lg sm:text-xl font-black text-slate-800 leading-relaxed">${q.q}</div>
+          </div>
+          <div id="quiz-options" class="grid grid-cols-1 gap-3">
+            ${q.opts.map((opt, i) => `
+              <button id="opt-${i}" onclick="answerQuiz(${i})" class="card-bounce btn-3d bg-white hover:bg-sky-50 border-2 border-slate-200 text-slate-800 font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl">
+                <span class="en">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="mt-4 text-center min-h-[56px]"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(choice) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const t = TOPICS.find(x => x.id === currentTopicId);
+      const q = t.quiz[quizState.index];
+      const fb = document.getElementById('quiz-feedback');
+
+      if (choice === q.ans) {
+        quizState.score++;
+        playTone('correct');
+        launchConfetti(14);
+        document.getElementById(`opt-${choice}`).className = 'bg-emerald-500 border-2 border-emerald-600 text-white font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl shadow';
+        fb.innerHTML = `<div class="pop-in inline-block bg-emerald-100 text-emerald-800 font-black px-5 py-2 rounded-full">✅ إجابة صحيحة! بطل</div>`;
+      } else {
+        playTone('wrong');
+        document.getElementById(`opt-${choice}`).className = 'bg-rose-500 border-2 border-rose-600 text-white font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl shadow';
+        document.getElementById(`opt-${q.ans}`).className = 'bg-emerald-100 border-2 border-emerald-500 text-emerald-900 font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl';
+        fb.innerHTML = `<div class="pop-in inline-block bg-rose-100 text-rose-800 font-black px-5 py-2 rounded-full">❌ ليست صحيحة، الإجابة الصحيحة موضحة بالأخضر</div>`;
+      }
+
+      setTimeout(() => {
+        quizState.index++;
+        quizState.answered = false;
+        renderQuizView();
+      }, 1250);
+    }
+
+    // =====================================================
+    // CERTIFICATE
+    // =====================================================
+    function openCertificate() {
+      let totalScore = 0;
+      let maxPossible = 0;
+      TOPICS.forEach(t => {
+        maxPossible += t.quiz.length;
+        if (topicScores[t.id]) totalScore += topicScores[t.id].score;
+      });
+      const pct = maxPossible > 0 ? Math.round((totalScore / maxPossible) * 100) : 0;
+      const stars = pct >= 90 ? '⭐⭐⭐⭐⭐' : pct >= 70 ? '⭐⭐⭐⭐' : pct >= 50 ? '⭐⭐⭐' : '⭐⭐';
+
+      document.getElementById('cert-name').textContent = studentName || 'تلميذنا البطل';
+      document.getElementById('cert-score').textContent = `${totalScore} / ${maxPossible}`;
+      document.getElementById('cert-percent').textContent = `${pct}%`;
+      document.getElementById('cert-stars').textContent = stars;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-IQ');
+
+      showSection('certificate-view');
+      if (pct >= 50) launchConfetti(40);
+    }
+
+    function resetAll() {
+      topicScores = {};
+      updateGlobalScore();
+      goHome();
+    }
+  </script>
+</body>
+</html>
